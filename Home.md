@@ -1,1 +1,1 @@
-* [Custom Format Tokens](https://github.com/Microsoft/UnitTestBoilerplateGenerator/wiki/Custom-Format-Tokens)
+* [Custom Format Tokens](https://github.com/RandomEngy/UnitTestBoilerplateGenerator/wiki/Custom-Format-Tokens)
