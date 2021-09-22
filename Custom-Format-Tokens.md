@@ -48,9 +48,9 @@ Test method tokens are valid for the test method invoke format. These refer to a
 | ParameterSetupDefaults | Sets up variables to hold parameter values. Uses default value for that data type, so the test compiles right away. | int firstNumber = 0;<br/>int secondNumber = 0; |
 | MethodInvocationPrefix | Inserted before the method invocation. Takes into account if the method is async and if it returns a value | _If the method returns a value and is async_ -> var result = await<br/>_If the method is async but does not return a value_ -> await<br/>_If the method is not async and does not return a value_ -> "" |
 | MethodInvocation | Invokes the tested method. Assumes $ParameterSetupTodo$ or $ParameterSetupDefaults$ has been included earlier in the template. | .AddNumbers(firstNumber, secondNumber) |
-| MethodParameters | Parameters used to invoke the MUT | arg1,<br>arg2
-| HttpMethodParameters | Parameter used to invoke an API Post method.  This will only be a single parameter.  Any other parameters will be specified as URI Query Parameters. | _If the Method is an HTTPPost method_ -><br/>ComplexParameter<br/>_If not Http or not a Post method_-><br/>_blank_ |
-| URIParameters | Query parameters to add to a URI, if any | _If the tested method is HTTPPost or has no parameters_ -><br>_&lt;blank>_<br>_otherwise_ -> <br>?arg1={arg1}&arg2={arg2}
+| MethodParameters | Parameters used to invoke the MUT | firstNumber,<br>secondNumber
+| HttpMethodParameters | Parameter used to invoke an API Post method.  This will only be the first parameter if there are any. | _If the Method is an HTTPPost method_ -><br/>ComplexParameter<br/>_If not Http or not a Post method_-><br/>_blank_ |
+| URIParameters | Query parameters to add to a URI, if any.  HTTPPost with only 1 parameter is not added to the query string.  HTTPPost with more than one parameters are included in hope that they will all be simple types, which can be passed in a query string. | _If the tested method is HTTPPost with only one parameter or has no parameters_ -><br>_&lt;blank>_<br>_otherwise_ -> <br>?firstNumber={firstNumber}&secondNumber={secondNumber}
 
 # Token modifiers
 To use a token modifier, add a period '.' and the token modifier at the end of a token name. For instance `$ClassName.CamelCase$`
