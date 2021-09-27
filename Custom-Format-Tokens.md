@@ -62,6 +62,6 @@ To use a token modifier, add a period '.' and the token modifier at the end of a
 | Remove | Removes the given string from the original value if found. | **$ClassName.Remove(Controller)$** -><br/>_TestedClassController_ -><br/>TestedClass |
 | RemoveGeneric | Removes the named Generic wrapper from the original value if found. | **$TestedMethodReturnType.RemoveGeneric(ActionResult)$** -><br/>_Task&lt;ActionResult&lt;bool&gt;&gt;_ -><br/>Task&lt;bool&gt; |
 | LowerCase | Gives an all lower case version of the value. | _LoggerService_ -><br/>loggerservice |
-| AddOnParms | Converts only parameters in a function to last parameters in a function. That is, inserts a comma before them all. | **$HttpMethodParameters.AddOnParms$** -><br/>_ComplexObject_ -><br/>,<br/>ComplexObject |
+| AddOnParams | Converts only parameters in a function to last parameters in a function. That is, inserts a comma before them all. | **$HttpMethodParameters.AddOnParms$** -><br/>_ComplexObject_ -><br/>,<br/>ComplexObject |
 | SingleLine | Converts multiline value into a single line value. | **$MethodParameters.SingleLine$** -><br/>_arg1,<br/>arg2,<br/>arg3_ -><br/>arg1, arg2, arg3 |
 | StdHttpFuncName | Converts an Http Rest type into a C# function name | **$HttpType.StdHttpFuncName$** -><br/>_If HTTPGet method_ -> GetAsync<br/>_If HTTPPost method_ -> PostAsJsonAsync |
