@@ -5,7 +5,7 @@ Global tokens are valid in all templates, including test file name and all conte
 
 | Token | Description | Example |
 | --- | --- | --- |
-| $$ | Escape sequence | **$$"String with {variables}"** -> <br>$"String with {variables}"
+| $$ | Escape sequence. | **$$"String with {variables}"** -> <br>$"String with {variables}"
 | Namespace | The namespace for the test class. Generated automatically from the default namespace for the test project, plus the subdirectory the test is generated under. | MyTests.Services |
 | ClassName | The name of the class being tested. | LoggerService |
 | ClassNameShort | An abbreviated version of the class name, used as a shorthand reference to the class. This is in PascalCase. | _For a tested class LoggerService ->_<br/>Service |
@@ -18,7 +18,7 @@ Main content tokens are valid for the main template in the "Test File Contents" 
 | UsingStatements | All the using statements required for the file. Will include the test framework, mock framework and all referenced types from the tested class dependencies and the tested class itself. | using NSubstitute;<br/>using MyLibrary.Services;<br/>using System.Collections.Generic;<br/>using Xunit; |
 | MockFieldDeclarations | Declarations for the mock object fields. | private IStorage&lt;string&gt; subStorageString;<br/>private ISomeInterface subSomeInterface; |
 | MockFieldInitializations | Initializations for the mock object fields. | this.subStorageString = Substitute.For&lt;IStorage&lt;string&gt;&gt;();<br/>this.subSomeInterface = Substitute.For&lt;ISomeInterface&gt;(); |
-| TestMethods | The test methods generated for each public method of the tested class | [TestMethod]<br/>public void AddNumbers_Test()<br/>{<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...<br/>} |
+| TestMethods | The test methods generated for each public method of the tested class. | [TestMethod]<br/>public void AddNumbers_Test()<br/>{<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...<br/>} |
 | ExplicitConstructor | The constructor for the tested class, with all dependencies from mock fields passed in. _Also usable in the Test Method Invoke/Empty templates._ | new LoggerService(<br/>&nbsp;&nbsp;&nbsp;&nbsp;this.subSomeInterface,<br/>&nbsp;&nbsp;&nbsp;&nbsp;this.subSomeOtherInterface) |
 | TodoConstructor | The constructor for the tested class, with "TODO" for all the arguments. This is used when there is no mock framework present. _Also usable in the Test Method Invoke/Empty templates._ | new LoggerService(TODO, TODO) |
 
@@ -28,27 +28,27 @@ Interface tokens are valid for the mock field declaration format, mock field ini
 
 | Token | Description | Example |
 | --- | --- | --- |
-| InterfaceName | The root interface name, minus generics | IStorage |
-| InterfaceNameBase | The root interface name, minus generics, with the initial "I" removed | Storage |
+| InterfaceName | The root interface name, minus generics. | IStorage |
+| InterfaceNameBase | The root interface name, minus generics, with the initial "I" removed. | Storage |
 | InterfaceType | The type of the interface, including generics. Is not fully qualified as the appropriate using statements should be added automatically. | IStorage&lt;string&gt; |
-| InterfaceMockName | A unique name for the mock object (Pascal case) | StorageString |
+| InterfaceMockName | A unique name for the mock object (Pascal case). | StorageString |
 
 # Test method tokens
 Test method tokens are valid for the test method invoke format. These refer to a specific public method from the source class being targeted for a test.
 
 | Token | Description | Example |
 | --- | --- | --- |
-| TestedMethodName | The name of the tested method. _This is also the only token valid within the "Test method name format" section_ | AddNumbers |
-| TestedMethodReturnType | The name of the MUT's return type | Task&lt;List&lt;RandomResponse&gt;&gt;
+| TestedMethodName | The name of the tested method. _This is also the only token valid within the "Test method name format" section._ | AddNumbers |
+| TestedMethodReturnType | The name of the MUT's return type. | Task&lt;List&lt;RandomResponse&gt;&gt;
 | HttpType | The REST type of the TestedMethod, if it's annotation specifies one. | _If the tested method has [HttpPost] annotation_ -> HttpType.Post<br/>_If it has no Http annotation_ -> HttpType.None
 | TestMethodName | The generated name for the test method. | AddNumbers_Test |
 | AsyncModifier | The "async" keyword for the test method, if needed. | _If the tested method is async_ -> async<br/>_If it is not_ -> "" |
 | AsyncReturnType | The return type for the test method. | _If the tested method is async_ -> Task<br/>_If it is not_ -> void |
 | ParameterSetupTodo | Sets up variables to hold parameter values. Uses "TODO" for the value, to force you to populate them before running the test. | int firstNumber = TODO;<br/>int secondNumber = TODO; |
 | ParameterSetupDefaults | Sets up variables to hold parameter values. Uses default value for that data type, so the test compiles right away. | int firstNumber = 0;<br/>int secondNumber = 0; |
-| MethodInvocationPrefix | Inserted before the method invocation. Takes into account if the method is async and if it returns a value | _If the method returns a value and is async_ -> var result = await<br/>_If the method is async but does not return a value_ -> await<br/>_If the method is not async and does not return a value_ -> "" |
+| MethodInvocationPrefix | Inserted before the method invocation. Takes into account if the method is async and if it returns a value. | _If the method returns a value and is async_ -> var result = await<br/>_If the method is async but does not return a value_ -> await<br/>_If the method is not async and does not return a value_ -> "" |
 | MethodInvocation | Invokes the tested method. Assumes $ParameterSetupTodo$ or $ParameterSetupDefaults$ has been included earlier in the template. | .AddNumbers(firstNumber, secondNumber) |
-| MethodParameters | Parameters used to invoke the MUT | firstNumber,<br>secondNumber
+| MethodParameters | Parameters used to invoke the MUT. | firstNumber,<br>secondNumber
 | HttpMethodParameters | Parameter used to invoke an API Post method.  This will only be the first parameter if there are any. | _If the Method is an HTTPPost method_ -><br/>ComplexParameter<br/>_If not Http or not a Post method_-><br/>_blank_ |
 | URIParameters | Query parameters to add to a URI, if any.  HTTPPost with only 1 parameter is not added to the query string.  HTTPPost with more than one parameters are included in hope that they will all be simple types, which can be passed in a query string. | _If the tested method is HTTPPost with only one parameter or has no parameters_ -><br>_&lt;blank>_<br>_otherwise_ -> <br>?firstNumber={firstNumber}&secondNumber={secondNumber}
 
@@ -62,6 +62,6 @@ To use a token modifier, add a period '.' and the token modifier at the end of a
 | Remove | Removes the given string from the original value if found. | **$ClassName.Remove(Controller)$** -><br/>_TestedClassController_ -><br/>TestedClass |
 | RemoveGeneric | Removes the named Generic wrapper from the original value if found. | **$TestedMethodReturnType.RemoveGeneric(ActionResult)$** -><br/>_Task&lt;ActionResult&lt;bool&gt;&gt;_ -><br/>Task&lt;bool&gt; |
 | LowerCase | Gives an all lower case version of the value. | _LoggerService_ -><br/>loggerservice |
-| AddOnParams | Converts only parameters in a function to last parameters in a function. That is, inserts a comma before them all. | **$HttpMethodParameters.AddOnParms$** -><br/>_ComplexObject_ -><br/>,<br/>ComplexObject |
+| AddOnParams | Converts only parameters in a function to last parameters in a function. That is, inserts a comma before them all. | **$HttpMethodParameters.AddOnParams$** -><br/>_ComplexObject_ -><br/>,<br/>ComplexObject |
 | SingleLine | Converts multiline value into a single line value. | **$MethodParameters.SingleLine$** -><br/>_arg1,<br/>arg2,<br/>arg3_ -><br/>arg1, arg2, arg3 |
-| StdHttpFuncName | Converts an Http Rest type into a C# function name | **$HttpType.StdHttpFuncName$** -><br/>_If HTTPGet method_ -> GetAsync<br/>_If HTTPPost method_ -> PostAsJsonAsync |
+| StdHttpFuncName | Converts an Http Rest type into a C# function name. | **$HttpType.StdHttpFuncName$** -><br/>_If HTTPGet method_ -> GetAsync<br/>_If HTTPPost method_ -> PostAsJsonAsync |
