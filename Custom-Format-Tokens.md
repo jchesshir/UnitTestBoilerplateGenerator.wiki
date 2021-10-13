@@ -40,7 +40,7 @@ Test method tokens are valid for the test method invoke format. These refer to a
 | --- | --- | --- |
 | TestedMethodName | The name of the tested method. _This is also the only token valid within the "Test method name format" section._ | AddNumbers |
 | TestedMethodReturnType | The name of the MUT's return type. | Task&lt;List&lt;RandomResponse&gt;&gt;
-| HttpType | The REST type of the TestedMethod, if it's annotation specifies one. | _If the tested method has [HttpPost] annotation_ -> HttpType.Post<br/>_If it has no Http annotation_ -> HttpType.None
+| HttpType | If the MUT is an ASP.NET MVC endpoint, specifies the first REST type Attribute decorating it.<br>_You should use the StdHttpFuncName Token Modifier to convert this output to the name of the C# function you want to use to test each type of REST endpoint implemented by your SUT._ | _If the tested method has [HttpPost] annotation_ -> POST<br/>_If it has no Http annotation_ -> "NONE"
 | TestMethodName | The generated name for the test method. | AddNumbers_Test |
 | AsyncModifier | The "async" keyword for the test method, if needed. | _If the tested method is async_ -> async<br/>_If it is not_ -> "" |
 | AsyncReturnType | The return type for the test method. | _If the tested method is async_ -> Task<br/>_If it is not_ -> void |
@@ -64,4 +64,4 @@ To use a token modifier, add a period '.' and the token modifier at the end of a
 | LowerCase | Gives an all lower case version of the value. | _LoggerService_ -><br/>loggerservice |
 | AddOnParams | Converts only parameters in a function to last parameters in a function. That is, inserts a comma before them all. | **$HttpMethodParameters.AddOnParams$** -><br/>_ComplexObject_ -><br/>,<br/>ComplexObject |
 | SingleLine | Converts multiline value into a single line value. | **$MethodParameters.SingleLine$** -><br/>_arg1,<br/>arg2,<br/>arg3_ -><br/>arg1, arg2, arg3 |
-| StdHttpFuncName | If the MUT is an ASP.NET MVC Http REST endpoint, outputs a corresponding C# function name that can be used to call it.<br>_Currently, only GET and POST Rest types are supported.  Please file an issue if you need another._ | **$HttpType.StdHttpFuncName$** -><br/>_If HTTPGet method_ -> GetAsync<br/>_If HTTPPost method_ -> PostAsJsonAsync |
+| StdHttpFuncName | If the MUT is a ASP.NET MVC Http REST endpoint and the REST type is specified, outputs the corresponding C# function name that should be used to test it.<br>_Should only be used with the HttpType token.<br>Only used to specify the C# function name.  The rest of the signature should be handled separately.<br>Can also be used by chaining functions with two arguments each._ | **$HttpType.StdHttpFuncName(GET,GetAsync,POST,PostAsJsonAsync)$**<br/>-><br/>**$HttpType.StdHttpFuncName(GET,GetAsync)<br/>.HttpType.StdHttpFuncName(POST,PostAsJsonAsync)$**<br/>-><br/>_If HTTPGet method_ -> GetAsync<br/>_If HTTPPost method_ -> PostAsJsonAsync |
